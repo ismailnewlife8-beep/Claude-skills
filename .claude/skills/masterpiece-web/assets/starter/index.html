@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-motion="elegant" data-vt="rise">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lumen Studio — masterpiece-web starter</title>
+<meta name="description" content="Starter page showing every masterpiece-web pattern: zero pop-in, page transitions, full animation coverage.">
+<link rel="canonical" href="https://example.com/">
+<script src="../native-hooks.js"></script>
+<link rel="expect" href="#main" blocking="render">
+<link rel="stylesheet" href="../motion-tokens.css">
+<link rel="stylesheet" href="../base-motion.css">
+<link rel="stylesheet" href="../transitions.css">
+<link rel="stylesheet" href="site.css">
+<script src="../motion.js" defer></script>
+<script src="../transitions.js" defer></script>
+</head>
+<body>
+<a class="mw-skip" href="#main">Skip to content</a>
+<div class="mw-progress" aria-hidden="true"></div>
+
+<header data-header data-header-hide>
+  <div class="wrap">
+    <a class="logo" href="index.html">Lumen</a>
+    <nav><a class="mw-link" href="index.html" aria-current="page">Work</a><a class="mw-link" href="detail.html">Story</a></nav>
+  </div>
+</header>
+
+<main id="main" data-mw-main>
+  <section class="hero wrap">
+    <h1 data-split="words">Websites that feel alive, load instantly.</h1>
+    <p data-intro="1">Every pixel enters with intent. Nothing jumps, nothing flashes, nothing is left static.</p>
+    <p data-intro="2"><a class="btn mw-btn" data-magnetic href="detail.html">See the story</a></p>
+  </section>
+
+  <section class="wrap stats" data-reveal-group>
+    <div><strong data-count="128" data-count-suffix="+">128+</strong>projects shipped</div>
+    <div><strong data-count="99.9" data-count-suffix="%">99.9%</strong>uptime</div>
+    <div><strong data-count="4.9">4.9</strong>average rating</div>
+  </section>
+
+  <div class="mw-marquee" aria-label="Services">
+    <div class="mw-marquee__track"><span>Brand</span><span>Web</span><span>Motion</span><span>SEO</span><span>Commerce</span></div>
+    <div class="mw-marquee__track" aria-hidden="true"><span>Brand</span><span>Web</span><span>Motion</span><span>SEO</span><span>Commerce</span></div>
+  </div>
+
+  <section class="wrap grid" data-reveal-group>
+    <a class="card mw-card" href="detail.html">
+      <div class="thumb mw-media" data-mw-shared="p1" style="--a:#ffb703;--b:#fb8500"></div>
+      <div class="card-body"><h3>Aurora Coffee</h3><span>Brand · Web</span></div>
+    </a>
+    <a class="card mw-card" href="detail.html">
+      <div class="thumb mw-media" style="--a:#8ecae6;--b:#219ebc"></div>
+      <div class="card-body"><h3>Tidewater</h3><span>E-commerce</span></div>
+    </a>
+    <a class="card mw-card" href="detail.html">
+      <div class="thumb mw-media" style="--a:#b5179e;--b:#7209b7"></div>
+      <div class="card-body"><h3>Nocturne</h3><span>Web app</span></div>
+    </a>
+  </section>
+
+  <section class="wrap section faq">
+    <h2 data-reveal>Questions</h2>
+    <details data-reveal><summary>How fast is it?</summary><p>Lighthouse 95+, zero layout shift.</p></details>
+    <details data-reveal><summary>Does it respect reduced motion?</summary><p>Yes — fades stay, travel goes.</p></details>
+  </section>
+
+  <section class="wrap section">
+    <h2 data-reveal>Start a project</h2>
+    <form data-reveal onsubmit="event.preventDefault();MW.toast('Thanks — we will reply soon.')">
+      <div class="mw-field"><input id="e" type="email" placeholder=" " required><label for="e">Email</label></div>
+      <button class="btn mw-btn" type="submit">Send</button>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap" data-reveal>© Lumen Studio</div></footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Demo site styles — replace with the real site. Only layout/colour lives here;
+   all motion comes from ../motion-tokens.css, ../base-motion.css, ../transitions.css */
+:root{--mw-bg:#faf8f5;--ink:#15130f;--muted:#6b665d;--brand:#e8590c;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.6}
+a{color:inherit}
+.wrap{width:min(1100px,92vw);margin-inline:auto}
+header[data-header]{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--mw-bg) 85%,transparent)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+header nav{display:flex;gap:1.4rem}
+.logo{font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.hero{padding:clamp(3rem,10vw,7rem) 0 3rem}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.02;letter-spacing:-.03em;margin:0 0 1rem}
+.hero p{max-width:34rem;color:var(--muted);font-size:1.15rem}
+.btn{padding:.9rem 1.5rem;border-radius:999px;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;padding:2rem 0}
+.stats strong{display:block;font-size:2.4rem;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;padding:1rem 0 3rem}
+.card{display:block;background:var(--card);border-radius:1.1rem;overflow:hidden;text-decoration:none;box-shadow:0 1px 0 rgb(0 0 0 / .06)}
+.thumb{aspect-ratio:4/3;background:linear-gradient(135deg,var(--a),var(--b))}
+.card-body{padding:1rem 1.2rem 1.3rem}
+.card-body h3{margin:.1rem 0 .3rem}
+.section{padding:3rem 0}
+.faq details{border-top:1px solid #0001;padding:1rem 0}
+.mw-field{margin:1rem 0}
+.mw-field input{width:100%;padding:1.4rem 1rem .5rem;border:1px solid #0003;border-radius:.7rem;font:inherit;background:#fff}
+.mw-marquee{padding:1.2rem 0;font-size:1.6rem;font-weight:700;color:var(--muted);white-space:nowrap}
+footer{padding:3rem 0;color:var(--muted)}
+.detail-hero .thumb{aspect-ratio:16/9;border-radius:1.4rem}

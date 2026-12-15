@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-motion="elegant" data-vt="rise">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aurora Coffee — Lumen Studio</title>
+<meta name="description" content="Case study page for the starter: shared-element morph from the card on the previous page.">
+<link rel="canonical" href="https://example.com/detail.html">
+<script src="../native-hooks.js"></script>
+<link rel="expect" href="#main" blocking="render">
+<link rel="stylesheet" href="../motion-tokens.css">
+<link rel="stylesheet" href="../base-motion.css">
+<link rel="stylesheet" href="../transitions.css">
+<link rel="stylesheet" href="site.css">
+<script src="../motion.js" defer></script>
+<script src="../transitions.js" defer></script>
+</head>
+<body>
+<a class="mw-skip" href="#main">Skip to content</a>
+<div class="mw-progress" aria-hidden="true"></div>
+
+<header data-header data-header-hide>
+  <div class="wrap">
+    <a class="logo" href="index.html">Lumen</a>
+    <nav><a class="mw-link" href="index.html">Work</a><a class="mw-link" href="detail.html" aria-current="page">Story</a></nav>
+  </div>
+</header>
+
+<main id="main" data-mw-main>
+  <section class="wrap hero detail-hero">
+    <h1 data-split="words">Aurora Coffee</h1>
+    <div class="thumb" data-mw-shared="p1" data-mw-shared-hero style="--a:#ffb703;--b:#fb8500"></div>
+  </section>
+  <section class="wrap section" data-reveal-group>
+    <p>A calm, fast brand site for a roastery. The product card on the previous page morphs into this hero.</p>
+    <p>Every section arrives with the same easing and timing, so the whole site shares one rhythm.</p>
+    <p><a class="btn mw-btn" href="index.html">← Back to work</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">© Lumen Studio</div></footer>
+</body>
+</html>

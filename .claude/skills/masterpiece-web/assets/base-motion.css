@@ -1,0 +1,181 @@
+/* =====================================================================
+   masterpiece-web · base-motion.css   (load AFTER motion-tokens.css)
+   0 safety net · 1 scroll reveal · 2 page-load intro · 3 split text
+   4 scroll-driven · 5 header & links · 6 buttons · 7 cards & images
+   8 forms · 9 overlays · 10 feedback · 11 collapse & marquee
+   12 retrofit mode · 13 reduced motion
+   Gates only apply under html.js (added by native-hooks.js), so with no
+   JavaScript every element is simply visible.
+   ===================================================================== */
+
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-padding-top:var(--mw-header-h,0px)}
+.mw-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.mw-skip{position:fixed;left:1rem;top:1rem;z-index:10000;padding:.6rem 1rem;background:#000;color:#fff;border-radius:.5rem;transform:translate3d(0,-200%,0);transition:transform var(--mw-dur-base) var(--mw-ease-out)}
+.mw-skip:focus{transform:none}
+
+/* ---------- 0. SAFETY NET: content can never stay hidden ---------- */
+html.mw-failsafe [data-reveal],html.mw-failsafe [data-intro],html.mw-failsafe [data-split],
+html.mw-failsafe [data-split] .mw-w>span,html.mw-failsafe img.mw-img{
+  opacity:1!important;transform:none!important;animation:none!important;clip-path:none!important;filter:none!important;visibility:visible!important}
+
+/* ---------- 1. SCROLL REVEAL  [data-reveal] ---------- */
+html.js [data-reveal]{
+  --_x:0px;--_y:var(--mw-dist-md);--_s:1;
+  opacity:0;
+  transform:translate3d(var(--_x),var(--_y),0) scale(var(--_s));
+  transition:opacity var(--mw-dur-slow) var(--mw-ease-out),transform var(--mw-dur-slow) var(--mw-ease-out),filter var(--mw-dur-slow) var(--mw-ease-out),clip-path var(--mw-dur-hero) var(--mw-ease-in-out);
+  transition-delay:calc(var(--mw-i,0) * var(--mw-stagger));
+}
+html.js [data-reveal="left"]{--_x:calc(var(--mw-dist-lg) * -1);--_y:0px}
+html.js [data-reveal="right"]{--_x:var(--mw-dist-lg);--_y:0px}
+html.js [data-reveal="down"]{--_y:calc(var(--mw-dist-md) * -1)}
+html.js [data-reveal="fade"]{--_y:0px}
+html.js [data-reveal="scale"]{--_y:0px;--_s:.92}
+html.js [data-reveal="blur"]{--_y:var(--mw-dist-sm);filter:blur(var(--mw-blur))}
+html.js [data-reveal="clip"]{--_y:0px;opacity:1;clip-path:inset(0 0 100% 0)}
+html.js [data-reveal].is-in{opacity:1;transform:none;filter:none}
+html.js [data-reveal="clip"].is-in{clip-path:inset(0 0 0 0)}
+/* motion.js removes data-reveal once the reveal finishes ("release"), so
+   hover/press transitions on the same element work normally afterwards. */
+
+/* ---------- 2. PAGE-LOAD INTRO  [data-intro] (CSS only, ordered by DOM) ---------- */
+html.js:not(.mw-ready) [data-intro]{opacity:0}
+html.mw-ready [data-intro]{
+  animation:mw-rise var(--mw-dur-slow) var(--mw-ease-out) both;
+  animation-delay:calc(var(--mw-intro-delay) + var(--mw-i,0) * var(--mw-stagger));
+}
+html.mw-ready [data-intro="fade"]{animation-name:mw-fade}
+html.mw-ready [data-intro="scale"]{animation-name:mw-scale-in}
+html.mw-ready [data-intro="hero"]{animation-duration:var(--mw-dur-hero)}
+@keyframes mw-rise{from{opacity:0;transform:translate3d(0,var(--mw-dist-md),0)}to{opacity:1;transform:none}}
+@keyframes mw-fade{from{opacity:0}to{opacity:1}}
+@keyframes mw-scale-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
+/* ---------- 3. SPLIT TEXT  [data-split="words|chars"] ---------- */
+html.js [data-split]:not(.mw-split-done){visibility:hidden}
+.mw-word{display:inline-block;white-space:nowrap}
+.mw-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.mw-w>span{display:inline-block;transform:translate3d(0,110%,0);
+  transition:transform var(--mw-dur-hero) var(--mw-ease-out);
+  transition-delay:calc(var(--mw-intro-delay) + var(--mw-i,0) * var(--mw-stagger) * .6)}
+[data-split].is-in .mw-w>span{transform:none}
+
+/* ---------- 4. SCROLL-DRIVEN (progressive enhancement) ---------- */
+.mw-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:9999;background:var(--mw-accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+[data-parallax]{--mw-par:40px}
+@media (max-width:768px){[data-parallax]{--mw-par:16px}}
+@supports (animation-timeline:scroll()){
+  .mw-progress{animation:mw-progress linear both;animation-timeline:scroll(root)}
+  [data-parallax]{animation:mw-parallax linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  @keyframes mw-progress{to{transform:scaleX(1)}}
+  @keyframes mw-parallax{from{transform:translate3d(0,calc(var(--mw-par) * -1),0)}to{transform:translate3d(0,var(--mw-par),0)}}
+}
+
+/* ---------- 5. HEADER & LINKS ---------- */
+[data-header]{transition:transform var(--mw-dur-base) var(--mw-ease-out),background-color var(--mw-dur-base) var(--mw-ease-out),box-shadow var(--mw-dur-base) var(--mw-ease-out),backdrop-filter var(--mw-dur-base) linear}
+[data-header].is-scrolled{box-shadow:0 8px 30px -18px rgb(0 0 0 / .45);backdrop-filter:saturate(1.4) blur(10px)}
+[data-header].is-hidden{transform:translate3d(0,-110%,0)}
+.mw-link{position:relative;text-decoration:none}
+.mw-link::after{content:"";position:absolute;left:0;right:0;bottom:-.15em;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform var(--mw-dur-base) var(--mw-ease-out)}
+.mw-link:focus-visible::after,.mw-link[aria-current="page"]::after{transform:scaleX(1);transform-origin:left center}
+@media (hover:hover){.mw-link:hover::after{transform:scaleX(1);transform-origin:left center}}
+
+/* ---------- 6. BUTTONS: idle · hover · focus · pressed · disabled · loading ---------- */
+.mw-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;overflow:hidden;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform var(--mw-dur-fast) var(--mw-ease-out),box-shadow var(--mw-dur-base) var(--mw-ease-out),opacity var(--mw-dur-fast) linear}
+.mw-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:currentColor;opacity:0;transform:translate3d(-101%,0,0);transition:transform var(--mw-dur-base) var(--mw-ease-out),opacity var(--mw-dur-base) var(--mw-ease-out)}
+@media (hover:hover){
+  .mw-btn:hover{transform:translate3d(0,-2px,0);box-shadow:0 10px 26px -10px rgb(0 0 0 / .4)}
+  .mw-btn:hover::before{opacity:.12;transform:none}
+}
+.mw-btn:active{transform:scale(.97);transition-duration:var(--mw-dur-instant)}
+.mw-btn:focus-visible{outline:2px solid var(--mw-focus);outline-offset:3px}
+.mw-btn:disabled,.mw-btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.mw-btn[aria-busy="true"]{pointer-events:none}
+.mw-btn[aria-busy="true"]::after{content:"";flex:none;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:mw-spin .7s linear infinite}
+@keyframes mw-spin{to{transform:rotate(360deg)}}
+.mw-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);pointer-events:none;animation:mw-ripple .6s var(--mw-ease-out) forwards}
+@keyframes mw-ripple{to{transform:scale(1);opacity:0}}
+
+/* ---------- 7. CARDS & IMAGES ---------- */
+.mw-card{transition:transform var(--mw-dur-base) var(--mw-ease-out),box-shadow var(--mw-dur-base) var(--mw-ease-out)}
+.mw-card img,.mw-card .mw-media{transition:transform var(--mw-dur-slow) var(--mw-ease-out)}
+@media (hover:hover){
+  .mw-card:hover{transform:translate3d(0,-6px,0);box-shadow:0 22px 44px -22px rgb(0 0 0 / .4)}
+  .mw-card:hover img,.mw-card:hover .mw-media{transform:scale(1.04)}
+}
+.mw-card:active{transform:scale(.99)}
+/* lazy images only. NEVER put .mw-img on the LCP / hero image (opacity:0 delays LCP). */
+html.js img.mw-img{opacity:0;transition:opacity var(--mw-dur-slow) var(--mw-ease-out)}
+html.js img.mw-img.is-loaded{opacity:1}
+
+/* ---------- 8. FORMS ---------- */
+.mw-field{position:relative}
+.mw-field :is(input,textarea,select){transition:border-color var(--mw-dur-fast) linear,box-shadow var(--mw-dur-base) var(--mw-ease-out)}
+.mw-field :is(input,textarea,select):focus-visible{outline:none;border-color:var(--mw-focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--mw-focus) 35%,transparent)}
+.mw-field label{position:absolute;left:1rem;top:1rem;transform-origin:0 0;pointer-events:none;transition:transform var(--mw-dur-base) var(--mw-ease-out),color var(--mw-dur-fast) linear}
+/* floating label: put the input BEFORE the label and give it placeholder=" " */
+.mw-field :is(input,textarea):is(:focus,:not(:placeholder-shown))~label{transform:translate3d(0,-.8rem,0) scale(.78)}
+.mw-shake{animation:mw-shake var(--mw-dur-slow) var(--mw-ease-out) both}
+@keyframes mw-shake{20%,60%{transform:translate3d(-6px,0,0)}40%,80%{transform:translate3d(6px,0,0)}}
+.mw-check path{stroke-dasharray:28;stroke-dashoffset:28}
+.is-success .mw-check path,.mw-check.is-in path{animation:mw-draw var(--mw-dur-slow) var(--mw-ease-out) forwards}
+@keyframes mw-draw{to{stroke-dashoffset:0}}
+
+/* ---------- 9. OVERLAYS: enter AND exit (dialog / popover) ---------- */
+dialog.mw-modal{border:0;padding:0;width:min(92vw,40rem);border-radius:1rem;opacity:0;transform:translate3d(0,var(--mw-dist-md),0) scale(.98);
+  transition:opacity var(--mw-dur-base) var(--mw-ease-out),transform var(--mw-dur-base) var(--mw-ease-out),overlay var(--mw-dur-base) allow-discrete,display var(--mw-dur-base) allow-discrete}
+dialog.mw-modal[open]{opacity:1;transform:none}
+@starting-style{dialog.mw-modal[open]{opacity:0;transform:translate3d(0,var(--mw-dist-md),0) scale(.98)}}
+dialog.mw-modal::backdrop,dialog.mw-drawer::backdrop{background:rgb(0 0 0 / 0);transition:background-color var(--mw-dur-base) linear,overlay var(--mw-dur-base) allow-discrete,display var(--mw-dur-base) allow-discrete}
+dialog.mw-modal[open]::backdrop,dialog.mw-drawer[open]::backdrop{background:rgb(0 0 0 / .5)}
+@starting-style{dialog.mw-modal[open]::backdrop,dialog.mw-drawer[open]::backdrop{background:rgb(0 0 0 / 0)}}
+
+dialog.mw-drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(88vw,26rem);border:0;padding:0;translate:100% 0;
+  transition:translate var(--mw-dur-slow) var(--mw-ease-out),overlay var(--mw-dur-slow) allow-discrete,display var(--mw-dur-slow) allow-discrete}
+dialog.mw-drawer.mw-drawer--left{margin:0 auto 0 0;translate:-100% 0}
+dialog.mw-drawer[open]{translate:0 0}
+@starting-style{dialog.mw-drawer[open]{translate:100% 0}dialog.mw-drawer.mw-drawer--left[open]{translate:-100% 0}}
+
+[popover].mw-pop{opacity:0;transform:translate3d(0,var(--mw-dist-sm),0) scale(.98);
+  transition:opacity var(--mw-dur-fast) var(--mw-ease-out),transform var(--mw-dur-base) var(--mw-ease-out),overlay var(--mw-dur-base) allow-discrete,display var(--mw-dur-base) allow-discrete}
+[popover].mw-pop:popover-open{opacity:1;transform:none}
+@starting-style{[popover].mw-pop:popover-open{opacity:0;transform:translate3d(0,var(--mw-dist-sm),0) scale(.98)}}
+
+/* ---------- 10. FEEDBACK: toast & skeleton ---------- */
+#mw-toasts{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));display:grid;gap:.5rem;z-index:10001}
+.mw-toast{padding:.8rem 1.1rem;border-radius:.75rem;background:#111;color:#fff;box-shadow:0 12px 32px -12px rgb(0 0 0 / .5);animation:mw-toast-in var(--mw-dur-base) var(--mw-ease-spring) both}
+.mw-toast.is-leaving{animation:mw-toast-out var(--mw-dur-fast) var(--mw-ease-in) both}
+@keyframes mw-toast-in{from{opacity:0;transform:translate3d(0,16px,0) scale(.96)}}
+@keyframes mw-toast-out{to{opacity:0;transform:translate3d(0,8px,0) scale(.98)}}
+.mw-skeleton{position:relative;overflow:hidden;border-radius:.5rem;background:color-mix(in srgb,currentColor 8%,transparent)}
+.mw-skeleton::after{content:"";position:absolute;inset:0;transform:translate3d(-100%,0,0);background:linear-gradient(90deg,transparent,color-mix(in srgb,currentColor 12%,transparent),transparent);animation:mw-shimmer 1.4s infinite}
+@keyframes mw-shimmer{to{transform:translate3d(100%,0,0)}}
+
+/* ---------- 11. COLLAPSE (accordion) & MARQUEE ---------- */
+.mw-collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--mw-dur-base) var(--mw-ease-out)}
+.mw-collapse[data-open="true"]{grid-template-rows:1fr}
+.mw-collapse>*{overflow:hidden;min-height:0}
+.mw-marquee{display:flex;overflow:hidden}
+.mw-marquee__track{display:flex;flex:none;min-width:100%;gap:var(--mw-marquee-gap,2rem);padding-right:var(--mw-marquee-gap,2rem);animation:mw-marquee var(--mw-marquee-dur,30s) linear infinite}
+.mw-marquee:hover .mw-marquee__track,.mw-marquee[data-paused] .mw-marquee__track{animation-play-state:paused}
+@keyframes mw-marquee{to{transform:translate3d(-100%,0,0)}}
+
+/* ---------- 12. RETROFIT MODE: <html data-mw-auto> ----------
+   Gives an EXISTING site baseline interaction states without touching its markup.
+   Zero specificity (:where) so any rule the site already has still wins. */
+:where(html[data-mw-auto]) :where(a,button,[role="button"],input[type="submit"]){transition:transform var(--mw-dur-fast) var(--mw-ease-out),opacity var(--mw-dur-fast) linear,box-shadow var(--mw-dur-base) var(--mw-ease-out),background-color var(--mw-dur-base) var(--mw-ease-out),color var(--mw-dur-base) var(--mw-ease-out),border-color var(--mw-dur-base) var(--mw-ease-out)}
+:where(html[data-mw-auto]) :where(button,[role="button"],input[type="submit"],.button,[class*="btn"]):active{transform:scale(.97)}
+:where(html[data-mw-auto]) :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--mw-focus);outline-offset:3px}
+@media (hover:hover){:where(html[data-mw-auto]) :where(button,[role="button"],.button,[class*="btn"]):not(:disabled):hover{transform:translate3d(0,-1px,0)}}
+
+/* ---------- 13. REDUCED MOTION: fades stay, travel goes ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.js [data-reveal="clip"]{clip-path:none;opacity:0}
+  html.js [data-reveal].is-in{opacity:1}
+  html.mw-ready [data-intro]{animation-name:mw-fade}
+  .mw-w>span{transform:none}
+  [data-parallax],.mw-marquee__track,.mw-skeleton::after{animation:none!important}
+  .mw-btn:hover,.mw-card:hover,.mw-card:hover img{transform:none}
+}

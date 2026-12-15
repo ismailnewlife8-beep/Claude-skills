@@ -1,0 +1,60 @@
+/* =====================================================================
+   masterpiece-web · motion-tokens.css
+   The single source of truth for every duration, easing, distance and
+   stagger on the site. Nothing else in the project may hard-code them.
+   Pick a personality with <html data-motion="elegant|playful|techy|luxury|minimal">.
+   ===================================================================== */
+:root{
+  /* durations */
+  --mw-dur-instant:100ms;   /* press feedback */
+  --mw-dur-fast:200ms;      /* hover, focus, small state changes */
+  --mw-dur-base:350ms;      /* menus, cards, overlays */
+  --mw-dur-slow:600ms;      /* scroll reveals, intro pieces */
+  --mw-dur-hero:900ms;      /* big hero moments, split text, clip reveals */
+
+  /* easings: out = things arriving, in = things leaving, in-out = things travelling */
+  --mw-ease-out:cubic-bezier(.16,1,.3,1);
+  --mw-ease-in:cubic-bezier(.7,0,.84,0);
+  --mw-ease-in-out:cubic-bezier(.65,0,.35,1);
+  --mw-ease-spring:cubic-bezier(.34,1.56,.64,1);
+
+  /* distances, blur, stagger */
+  --mw-dist-sm:12px;
+  --mw-dist-md:24px;
+  --mw-dist-lg:48px;
+  --mw-blur:8px;
+  --mw-stagger:70ms;        /* gap between siblings; cap the index at ~8 in JS */
+  --mw-intro-delay:80ms;    /* wait before the first intro piece */
+
+  /* page transitions (View Transitions + fallback curtain) */
+  --mw-vt-out:300ms;
+  --mw-vt-in:600ms;
+
+  /* colours the motion layer needs. Set --mw-bg to the REAL page background:
+     it is painted behind page transitions so nothing ever flashes white. */
+  --mw-bg:#ffffff;
+  --mw-accent:currentColor;
+  --mw-focus:#4c8dff;
+}
+
+/* real spring where linear() easing exists, graceful cubic-bezier elsewhere */
+@supports (transition-timing-function:linear(0,1)){
+  :root{
+    --mw-ease-spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+  }
+}
+
+/* ---------- personalities (override only what differs) ---------- */
+[data-motion="elegant"]{--mw-dur-base:400ms;--mw-dur-slow:700ms;--mw-dur-hero:1000ms;--mw-stagger:80ms;--mw-dist-md:20px}
+[data-motion="playful"]{--mw-dur-base:300ms;--mw-dur-slow:500ms;--mw-dur-hero:800ms;--mw-stagger:55ms;--mw-dist-md:32px;--mw-ease-out:var(--mw-ease-spring)}
+[data-motion="techy"]{--mw-dur-fast:150ms;--mw-dur-base:220ms;--mw-dur-slow:380ms;--mw-dur-hero:600ms;--mw-stagger:40ms;--mw-dist-md:16px;--mw-blur:0px;--mw-ease-out:cubic-bezier(.2,.8,.2,1);--mw-vt-out:220ms;--mw-vt-in:420ms}
+[data-motion="luxury"]{--mw-dur-base:500ms;--mw-dur-slow:900ms;--mw-dur-hero:1200ms;--mw-stagger:110ms;--mw-dist-md:28px;--mw-blur:12px;--mw-vt-out:400ms;--mw-vt-in:800ms}
+[data-motion="minimal"]{--mw-dur-base:250ms;--mw-dur-slow:400ms;--mw-dur-hero:500ms;--mw-stagger:50ms;--mw-dist-md:12px;--mw-blur:0px;--mw-vt-out:200ms;--mw-vt-in:350ms}
+
+/* ---------- reduced motion: keep the fades, remove the travel ---------- */
+@media (prefers-reduced-motion:reduce){
+  :root,[data-motion]{
+    --mw-dist-sm:0px;--mw-dist-md:0px;--mw-dist-lg:0px;--mw-blur:0px;--mw-stagger:0ms;--mw-intro-delay:0ms;
+    --mw-dur-base:200ms;--mw-dur-slow:250ms;--mw-dur-hero:300ms;--mw-vt-out:120ms;--mw-vt-in:200ms;
+  }
+}

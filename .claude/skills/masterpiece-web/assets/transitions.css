@@ -1,0 +1,74 @@
+/* =====================================================================
+   masterpiece-web · transitions.css
+   Page transitions. Works for cross-document navigations (multi-page sites,
+   native @view-transition) AND same-document ones (transitions.js soft
+   navigation). Choose the style with <html data-vt="rise|slide|curtain|zoom|blur|fade">.
+   Default = rise. Rule: the OLD page stays opaque while the NEW page arrives
+   on top, so there is never a blank frame or a white flash.
+   ===================================================================== */
+@view-transition{navigation:auto}
+
+html{background-color:var(--mw-bg)}
+
+/* the header stays perfectly still while only the content travels */
+[data-header]{view-transition-name:mw-header}
+::view-transition-group(mw-header){animation:none}
+::view-transition-old(mw-header){display:none}
+::view-transition-new(mw-header){animation:none}
+
+/* shared-element morph (data-mw-shared / data-mw-shared-hero) */
+::view-transition-group(mw-shared){animation-duration:var(--mw-vt-in);animation-timing-function:var(--mw-ease-in-out);z-index:10}
+::view-transition-old(mw-shared),::view-transition-new(mw-shared){height:100%;width:100%;object-fit:cover;overflow:clip}
+
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+
+/* ---- rise (default · elegant crossfade + lift) ---- */
+::view-transition-old(root){animation:mw-vt-old-rise var(--mw-vt-out) var(--mw-ease-in) both}
+::view-transition-new(root){animation:mw-vt-new-rise var(--mw-vt-in) var(--mw-ease-out) calc(var(--mw-vt-out) * .5) both}
+@keyframes mw-vt-old-rise{to{transform:translate3d(0,-14px,0) scale(.995);filter:brightness(.94)}}
+@keyframes mw-vt-new-rise{from{opacity:0;transform:translate3d(0,var(--mw-dist-md),0)}}
+
+/* ---- fade (minimal · pure crossfade) ---- */
+html[data-vt="fade"]::view-transition-old(root){animation:none}
+html[data-vt="fade"]::view-transition-new(root){animation:mw-fade var(--mw-vt-in) var(--mw-ease-out) both}
+
+/* ---- slide (apps, dashboards · direction aware) ---- */
+html[data-vt="slide"]::view-transition-old(root){animation:mw-vt-old-slide var(--mw-vt-in) var(--mw-ease-in-out) both}
+html[data-vt="slide"]::view-transition-new(root){animation:mw-vt-new-slide var(--mw-vt-in) var(--mw-ease-in-out) both}
+@keyframes mw-vt-old-slide{to{transform:translate3d(-18%,0,0);filter:brightness(.85)}}
+@keyframes mw-vt-new-slide{from{transform:translate3d(100%,0,0)}}
+html:active-view-transition-type(backwards)[data-vt="slide"]::view-transition-old(root){animation-name:mw-vt-old-slide-back;z-index:2}
+html:active-view-transition-type(backwards)[data-vt="slide"]::view-transition-new(root){animation-name:mw-vt-new-slide-back}
+@keyframes mw-vt-old-slide-back{to{transform:translate3d(100%,0,0)}}
+@keyframes mw-vt-new-slide-back{from{transform:translate3d(-18%,0,0);filter:brightness(.85)}}
+
+/* ---- curtain (portfolio, agency · wipe up) ---- */
+html[data-vt="curtain"]::view-transition-old(root){animation:mw-vt-old-curtain var(--mw-vt-in) var(--mw-ease-in-out) both}
+html[data-vt="curtain"]::view-transition-new(root){animation:mw-vt-new-curtain var(--mw-vt-in) var(--mw-ease-in-out) both}
+@keyframes mw-vt-old-curtain{to{transform:scale(.96);filter:brightness(.7)}}
+@keyframes mw-vt-new-curtain{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+html:active-view-transition-type(backwards)[data-vt="curtain"]::view-transition-new(root){animation-name:mw-vt-new-curtain-back}
+@keyframes mw-vt-new-curtain-back{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* ---- zoom (galleries, shops · pairs with shared-element morph) ---- */
+html[data-vt="zoom"]::view-transition-old(root){animation:mw-vt-old-zoom var(--mw-vt-in) var(--mw-ease-in-out) both}
+html[data-vt="zoom"]::view-transition-new(root){animation:mw-vt-new-zoom var(--mw-vt-in) var(--mw-ease-out) calc(var(--mw-vt-out) * .4) both}
+@keyframes mw-vt-old-zoom{to{transform:scale(1.07);filter:brightness(.9)}}
+@keyframes mw-vt-new-zoom{from{opacity:0;transform:scale(.94)}}
+
+/* ---- blur (luxury, product launches) ---- */
+html[data-vt="blur"]::view-transition-old(root){animation:mw-vt-old-blur var(--mw-vt-in) var(--mw-ease-in-out) both}
+html[data-vt="blur"]::view-transition-new(root){animation:mw-vt-new-blur var(--mw-vt-in) var(--mw-ease-out) calc(var(--mw-vt-out) * .5) both}
+@keyframes mw-vt-old-blur{to{filter:blur(10px) brightness(.95);transform:scale(1.02)}}
+@keyframes mw-vt-new-blur{from{opacity:0;filter:blur(14px);transform:scale(1.02)}}
+
+/* ---- fallback curtain + slow-navigation bar (transitions.js, browsers without View Transitions) ---- */
+.mw-curtain{position:fixed;inset:0;z-index:2147483000;background:var(--mw-curtain-bg,var(--mw-bg));pointer-events:none;clip-path:inset(100% 0 0 0)}
+.mw-topbar{position:fixed;inset:0 0 auto 0;height:3px;z-index:2147483001;background:var(--mw-accent);transform:scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
+
+/* ---- reduced motion: a short plain crossfade, nothing travels ---- */
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*){animation-duration:.001s!important}
+  ::view-transition-old(root){animation:none!important}
+  ::view-transition-new(root){animation:mw-fade 200ms linear both!important}
+}
